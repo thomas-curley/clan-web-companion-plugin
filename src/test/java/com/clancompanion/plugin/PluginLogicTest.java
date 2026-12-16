@@ -6,6 +6,10 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import net.runelite.api.Skill;
+import java.awt.Component;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 import org.junit.Test;
 
 public class PluginLogicTest
@@ -84,5 +88,20 @@ public class PluginLogicTest
 		// onLogin opens a 2-second grace window against replayed chat.
 		Thread.sleep(2100);
 		return tracker;
+	}
+
+	@Test
+	public void serverTextIsNeverRenderedAsHtml()
+	{
+		JLabel label = ClanCompanionPanel.plainText(new JLabel("<html><b>Hi</b>"));
+		assertEquals(Boolean.TRUE, label.getClientProperty("html.disable"));
+
+		JPanel message = ClanCompanionPanel.plainMessage("Mark <html><img src=x> as paid?\nSecond line");
+		assertEquals(2, message.getComponentCount());
+		for (Component c : message.getComponents())
+		{
+			assertEquals(Boolean.TRUE, ((JComponent) c).getClientProperty("html.disable"));
+		}
+		assertEquals("Mark <html><img src=x> as paid?", ((JLabel) message.getComponent(0)).getText());
 	}
 }

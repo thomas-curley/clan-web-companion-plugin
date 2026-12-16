@@ -33,6 +33,7 @@ import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -594,7 +595,7 @@ public class ClanCompanionPanel extends PluginPanel
 					text += " (" + backlog + ")";
 				}
 			}
-			JLabel cell = new JLabel(text, SwingConstants.CENTER);
+			JLabel cell = plainText(new JLabel(text, SwingConstants.CENTER));
 			cell.setOpaque(true);
 			cell.setBackground(active ? TAB_ACTIVE : TAB_IDLE);
 			cell.setForeground(active ? Color.WHITE : ColorScheme.LIGHT_GRAY_COLOR);
@@ -627,7 +628,7 @@ public class ClanCompanionPanel extends PluginPanel
 		{
 			final int index = i;
 			boolean active = i == activeIndex;
-			JLabel cell = new JLabel(pages.get(i).title, SwingConstants.CENTER);
+			JLabel cell = plainText(new JLabel(pages.get(i).title, SwingConstants.CENTER));
 			cell.setForeground(active ? Color.WHITE : ColorScheme.LIGHT_GRAY_COLOR);
 			cell.setFont(active ? FontManager.getRunescapeBoldFont() : FontManager.getRunescapeSmallFont());
 			cell.setBorder(BorderFactory.createCompoundBorder(
@@ -651,7 +652,7 @@ public class ClanCompanionPanel extends PluginPanel
 	private JButton siteButton()
 	{
 		String host = siteUrl().replaceFirst("^https?://", "").replaceFirst("/.*$", "");
-		JButton button = new JButton("Open " + host);
+		JButton button = plainText(new JButton("Open " + host));
 		button.setFocusPainted(false);
 		button.setAlignmentX(Component.LEFT_ALIGNMENT);
 		button.setMaximumSize(new Dimension(Integer.MAX_VALUE, button.getPreferredSize().height));
@@ -751,7 +752,7 @@ public class ClanCompanionPanel extends PluginPanel
 	/** The pairing code: one big, spaced, centred line that can't be mistaken for body text. */
 	private JLabel codeLabel(String code)
 	{
-		JLabel label = new JLabel(code, SwingConstants.CENTER);
+		JLabel label = plainText(new JLabel(code, SwingConstants.CENTER));
 		label.setOpaque(true);
 		label.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 		label.setForeground(Color.WHITE);
@@ -1318,7 +1319,7 @@ public class ClanCompanionPanel extends PluginPanel
 		markPaid.addActionListener(e -> {
 			int confirmed = JOptionPane.showConfirmDialog(
 				this,
-				"Mark " + payout.prize + " as paid to " + payout.recipientRsn + "?\nA screenshot will be captured and attached automatically.",
+				plainMessage("Mark " + payout.prize + " as paid to " + payout.recipientRsn + "?\nA screenshot will be captured and attached automatically."),
 				"Mark Paid",
 				JOptionPane.YES_NO_OPTION
 			);
@@ -1370,11 +1371,11 @@ public class ClanCompanionPanel extends PluginPanel
 		JPanel cell = new JPanel();
 		cell.setLayout(new BoxLayout(cell, BoxLayout.Y_AXIS));
 		cell.setOpaque(false);
-		JLabel v = new JLabel(value, SwingConstants.CENTER);
+		JLabel v = plainText(new JLabel(value, SwingConstants.CENTER));
 		v.setForeground(Color.WHITE);
 		v.setFont(FontManager.getRunescapeBoldFont());
 		v.setAlignmentX(Component.CENTER_ALIGNMENT);
-		JLabel l = new JLabel(label, SwingConstants.CENTER);
+		JLabel l = plainText(new JLabel(label, SwingConstants.CENTER));
 		l.setForeground(Theme.MUTED.brighter());
 		l.setFont(FontManager.getRunescapeSmallFont());
 		l.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -1496,7 +1497,7 @@ public class ClanCompanionPanel extends PluginPanel
 		if (event.signedUp)
 		{
 			button.addActionListener(e -> {
-				int confirmed = JOptionPane.showConfirmDialog(this, "Remove your check-in for \"" + event.title + "\"?", "Remove Check-In", JOptionPane.YES_NO_OPTION);
+				int confirmed = JOptionPane.showConfirmDialog(this, plainMessage("Remove your check-in for \"" + event.title + "\"?"), "Remove Check-In", JOptionPane.YES_NO_OPTION);
 				if (confirmed == JOptionPane.YES_OPTION)
 				{
 					checkInListener.onRemoveCheckInRequested(event.id);
@@ -1684,7 +1685,7 @@ public class ClanCompanionPanel extends PluginPanel
 
 	private JLabel sectionLabel(String title, int count)
 	{
-		JLabel label = new JLabel(count >= 0 ? (title.toUpperCase() + "  (" + count + ")") : title.toUpperCase());
+		JLabel label = plainText(new JLabel(count >= 0 ? (title.toUpperCase() + "  (" + count + ")") : title.toUpperCase()));
 		label.setForeground(accent);
 		label.setFont(FontManager.getRunescapeSmallFont());
 		label.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -1713,7 +1714,7 @@ public class ClanCompanionPanel extends PluginPanel
 
 	private static JButton fullWidthButton(String text)
 	{
-		JButton button = new JButton(text);
+		JButton button = plainText(new JButton(text));
 		button.setFocusPainted(false);
 		button.setAlignmentX(Component.LEFT_ALIGNMENT);
 		button.setMaximumSize(new Dimension(Integer.MAX_VALUE, button.getPreferredSize().height));
@@ -1782,7 +1783,7 @@ public class ClanCompanionPanel extends PluginPanel
 
 	private static JLabel boldLabel(String text, Color color)
 	{
-		JLabel label = new JLabel(text);
+		JLabel label = plainText(new JLabel(text));
 		label.setForeground(color);
 		label.setFont(FontManager.getRunescapeBoldFont());
 		label.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -1791,7 +1792,7 @@ public class ClanCompanionPanel extends PluginPanel
 
 	private static JLabel smallLabel(String text, Color color)
 	{
-		JLabel label = new JLabel(text);
+		JLabel label = plainText(new JLabel(text));
 		label.setForeground(color);
 		label.setFont(FontManager.getRunescapeSmallFont());
 		label.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -1889,7 +1890,35 @@ public class ClanCompanionPanel extends PluginPanel
 
 	private static String escapeHtml(String s)
 	{
-		return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+		return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+			.replace("\"", "&quot;").replace("'", "&#39;");
+	}
+
+	/**
+	 * Stops Swing from rendering the component's text as HTML. Text that comes
+	 * from the clan website goes either through {@link #escapeHtml} into an
+	 * HTML label, or into a component marked with this.
+	 */
+	static <T extends JComponent> T plainText(T component)
+	{
+		component.putClientProperty("html.disable", Boolean.TRUE);
+		return component;
+	}
+
+	/**
+	 * A dialog message that is never rendered as HTML, one label per line
+	 * (JOptionPane would otherwise render a string that starts with html).
+	 */
+	static JPanel plainMessage(String text)
+	{
+		JPanel panel = new JPanel();
+		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+		panel.setOpaque(false);
+		for (String line : text.split("\n", -1))
+		{
+			panel.add(plainText(new JLabel(line)));
+		}
+		return panel;
 	}
 
 	/** The page column: tracks the viewport's width so text wraps instead of scrolling sideways. */
