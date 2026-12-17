@@ -53,7 +53,7 @@ import net.runelite.client.ui.PluginPanel;
  * Sidebar panel, laid out as a two-tier tabbed shell:
  *
  * <pre>
- *   header card (clan name, refresh, RSN + points, linked dot)
+ *   header card (clan name, refresh, RSN, linked dot)
  *   [ Member | Admin ]            tier 1 -- Admin only renders with permission
  *   Home · Events · Standings     tier 2 -- one underline-tab row per tier
  *   ---- scrolling page ----
@@ -562,8 +562,8 @@ public class ClanCompanionPanel extends PluginPanel
 		if (linked && lastReminders.member != null)
 		{
 			String rsn = lastReminders.member.rsn != null ? lastReminders.member.rsn : "Linked";
-			subtitleHtml = String.format("<span style='color:#%s;'>&#9679;</span> %s &nbsp; <span style='color:#%s; font-weight:bold;'>%,d pts</span>",
-				hex(LINKED_DOT), escapeHtml(rsn), hex(prizeColor), lastReminders.member.points);
+			subtitleHtml = String.format("<span style='color:#%s;'>&#9679;</span> %s",
+				hex(LINKED_DOT), escapeHtml(rsn));
 		}
 		else if (linked)
 		{
@@ -1336,15 +1336,14 @@ public class ClanCompanionPanel extends PluginPanel
 	// Shared cards
 	// =====================================================================
 
-	/** Points · events this week · your SOTW placement, at a glance. */
+	/** Events this week · your SOTW placement, at a glance. */
 	private JPanel statStrip(List<RemindersResponse.EventReminder> events)
 	{
 		RoundedPanel strip = new RoundedPanel(CARD_BACKGROUND, CARD_RADIUS);
-		strip.setLayout(new GridLayout(1, 3, 0, 0));
+		strip.setLayout(new GridLayout(1, 2, 0, 0));
 		strip.setBorder(BorderFactory.createEmptyBorder(6, 4, 6, 4));
 		strip.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-		int points = lastReminders.member != null ? lastReminders.member.points : 0;
 		long signedUp = events.stream().filter(ev -> ev.signedUp).count();
 
 		String placement = "–";
@@ -1360,7 +1359,6 @@ public class ClanCompanionPanel extends PluginPanel
 			}
 		}
 
-		strip.add(stat(String.format("%,d", points), "POINTS"));
 		strip.add(stat(events.size() + (signedUp > 0 ? " · " + signedUp + "✓" : ""), "EVENTS"));
 		strip.add(stat(placement, placementLabel));
 		return strip;

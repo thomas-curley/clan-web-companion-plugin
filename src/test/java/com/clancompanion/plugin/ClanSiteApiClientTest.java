@@ -242,7 +242,6 @@ public class ClanSiteApiClientTest
 		assertEquals("Bearer " + TOKEN, req.header("Authorization"));
 
 		RemindersResponse d = r.body;
-		assertEquals(42, d.member.points);
 		assertEquals("e1", d.events.get(0).id);
 		assertEquals(Integer.valueOf(444), d.events.get(0).world);
 		assertTrue(d.events.get(0).requiresCode);

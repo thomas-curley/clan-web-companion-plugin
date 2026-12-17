@@ -41,7 +41,6 @@ public class RemindersResponse extends ClanSiteApiClient.ApiResponse
 	{
 		public String rsn;
 		public String clanRank;
-		public int points;
 	}
 
 	public static class EventReminder

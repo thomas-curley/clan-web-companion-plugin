@@ -14,21 +14,22 @@ A **Clan Web Companion** panel in RuneLite's sidebar shows:
   need a code word) and an undo if you checked in by mistake.
 - **Announcements** from the clan, and a tray notification when a new one is posted.
 - **Skill/Boss of the Week** standings, with your own placement.
-- **Your clan points** and any **prizes you're still owed**.
+- Any **prizes you're still owed**.
 - **Staff tools**, only for ranks the site allows: the unpaid-payouts list (mark a prize
   paid, with an optional screenshot as proof), the admin backlog, and a step-by-step guide
   that highlights each field while you create a clan event in the in-game Clan Events
   interface. The guide only highlights. It never clicks or types for you.
 
-It also earns you **clan points** automatically for your own level-ups, quest completions,
-boss kill-count milestones (every 50 kills), clue scroll completions and pets.
+It also tells the site about your own level-ups, quest completions, boss kill-count
+milestones (every 50 kills), clue scroll completions and pets, so the clan can celebrate
+them (for example, with a post in the clan's Discord).
 
-You can turn off each kind of tray notification in the plugin's settings. Turning a
-notification off never costs you points.
+You can turn off each kind of tray notification in the plugin's settings. Your
+achievements are still shared with the site either way.
 
 ## Setting it up
 
-You need an account on your clan's website. For points and check-ins, the site may also
+You need an account on your clan's website. For check-ins, the site may also
 require your RSN to be verified there.
 
 1. Enable the plugin and open its settings (wrench icon).
@@ -61,12 +62,12 @@ logged-in account only**. It never reads or sends other players' chat, names, ge
 
 | When | What is sent | Why |
 | --- | --- | --- |
-| Every 5 minutes (adjustable, 5–60) | Your link token | To fetch your events, announcements, standings, points and prizes |
-| When you level up | Skill name and new level | Clan points (and, if the site does this, a post in the clan's Discord) |
-| When you finish a quest | Quest name | Clan points |
-| Every 50 kills of a boss | Boss name and kill count | Clan points |
-| When you finish a clue scroll | Clue tier | Clan points |
-| When you get a pet | Your pet's name (from your own follower) | Clan points |
+| Every 5 minutes (adjustable, 5–60) | Your link token | To fetch your events, announcements, standings and prizes |
+| When you level up | Skill name and new level | Sharing it with the clan (for example, a post in the clan's Discord) |
+| When you finish a quest | Quest name | Sharing it with the clan |
+| Every 50 kills of a boss | Boss name and kill count | Sharing it with the clan |
+| When you finish a clue scroll | Clue tier | Sharing it with the clan |
+| When you get a pet | Your pet's name (from your own follower) | Sharing it with the clan |
 | Every 30 minutes while logged in | Account type, combat level, total level, total XP | Your profile on the site |
 | When you click Check In | The event and the code word you typed | Event attendance |
 | Staff only, when you click Mark Paid | Which payout, plus a screenshot of your game screen if "Staff: attach payout screenshot" is on | Proof of payment |

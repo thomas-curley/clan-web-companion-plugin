@@ -32,7 +32,7 @@ enum Theme
 	final Color headerStart;
 	final Color headerEnd;
 	final Color headerAccent;
-	/** Prize / points highlight (was "gold"). */
+	/** Prize highlight (was "gold"). */
 	final Color prize;
 	/** Non-zero backlog counts (was "rust"). */
 	final Color backlogNonZero;

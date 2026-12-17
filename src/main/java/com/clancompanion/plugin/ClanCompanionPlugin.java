@@ -60,7 +60,7 @@ import net.runelite.client.util.Text;
  * announcements, competitions, this member's pending prizes and, for staff,
  * an admin backlog) and shows it in a sidebar panel. It also reports the
  * logged-in player's own achievements (level-ups, quests, boss KC milestones,
- * clues, pets) so the site can award clan points.
+ * clues, pets) so the site can share them with the clan.
  *
  * Only the logged-in player's own data is ever sent. Every network call is
  * asynchronous (see ClanSiteApiClient); nothing here blocks the client thread.
@@ -68,8 +68,8 @@ import net.runelite.client.util.Text;
 @Slf4j
 @PluginDescriptor(
 	name = "Clan Web Companion",
-	description = "Connects to your clan's website: event reminders and check-in, clan points, prizes and staff tools",
-	tags = {"clan", "companion", "events", "reminders", "points", "payouts", "website"}
+	description = "Connects to your clan's website: event reminders and check-in, competitions, prizes and staff tools",
+	tags = {"clan", "companion", "events", "reminders", "competitions", "payouts", "website"}
 )
 public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.CheckInListener, ClanCompanionPanel.AdminListener, ClanCompanionPanel.LinkListener
 {

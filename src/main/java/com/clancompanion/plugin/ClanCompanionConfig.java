@@ -100,13 +100,12 @@ public interface ClanCompanionConfig extends Config
 	}
 
 	// These toggles only suppress the local tray toast for that event type --
-	// the report is still sent to the site and points are still earned
-	// either way. Turning off a notification shouldn't cost anyone points.
+	// the report is still sent to the site either way.
 
 	@ConfigItem(
 		keyName = "notifyLevelUps",
 		name = "Notify: Level-ups",
-		description = "Show a tray toast on skill level-ups (points are earned either way)"
+		description = "Show a tray toast on skill level-ups"
 	)
 	default boolean notifyLevelUps()
 	{
@@ -116,7 +115,7 @@ public interface ClanCompanionConfig extends Config
 	@ConfigItem(
 		keyName = "notifyQuests",
 		name = "Notify: Quest completions",
-		description = "Show a tray toast on quest completions (points are earned either way)"
+		description = "Show a tray toast on quest completions"
 	)
 	default boolean notifyQuests()
 	{
@@ -126,7 +125,7 @@ public interface ClanCompanionConfig extends Config
 	@ConfigItem(
 		keyName = "notifyKcMilestones",
 		name = "Notify: Boss KC milestones",
-		description = "Show a tray toast on boss kill-count milestones (points are earned either way)"
+		description = "Show a tray toast on boss kill-count milestones"
 	)
 	default boolean notifyKcMilestones()
 	{
@@ -136,7 +135,7 @@ public interface ClanCompanionConfig extends Config
 	@ConfigItem(
 		keyName = "notifyClueScrolls",
 		name = "Notify: Clue scrolls",
-		description = "Show a tray toast on clue scroll completions (points are earned either way)"
+		description = "Show a tray toast on clue scroll completions"
 	)
 	default boolean notifyClueScrolls()
 	{
@@ -146,7 +145,7 @@ public interface ClanCompanionConfig extends Config
 	@ConfigItem(
 		keyName = "notifyPetDrops",
 		name = "Notify: Pet drops",
-		description = "Show a tray toast on pet drops (points are earned either way)"
+		description = "Show a tray toast on pet drops"
 	)
 	default boolean notifyPetDrops()
 	{
