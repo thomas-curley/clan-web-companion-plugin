@@ -104,4 +104,11 @@ public class PluginLogicTest
 		}
 		assertEquals("Mark <html><img src=x> as paid?", ((JLabel) message.getComponent(0)).getText());
 	}
+
+	@Test
+	public void womLinkPointsAtTheCompetitionPage()
+	{
+		assertEquals("https://wiseoldman.net/competitions/1234", ClanCompanionPanel.womCompetitionUrl(1234));
+		assertNull(ClanCompanionPanel.womCompetitionUrl(0));
+	}
 }

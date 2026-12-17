@@ -1552,6 +1552,7 @@ public class ClanCompanionPanel extends PluginPanel
 		if (standings.isEmpty())
 		{
 			card.add(wrappedMuted("No progress tracked yet.", CARD_TEXT_WIDTH));
+			addWomLink(card, competition);
 			return card;
 		}
 
@@ -1576,7 +1577,28 @@ public class ClanCompanionPanel extends PluginPanel
 			card.add(verticalGap(4));
 			card.add(wrappedMuted("You're not on the board yet.", CARD_TEXT_WIDTH));
 		}
+		addWomLink(card, competition);
 		return card;
+	}
+
+	/** Full standings live on Wise Old Man; the card only shows the top few. */
+	private void addWomLink(JPanel card, RemindersResponse.Competition competition)
+	{
+		String url = womCompetitionUrl(competition.womId);
+		if (url == null)
+		{
+			return;
+		}
+		card.add(verticalGap(6));
+		JLabel link = linkLabel("View on Wise Old Man ›", () -> LinkBrowser.browse(url));
+		link.setToolTipText(url);
+		card.add(link);
+	}
+
+	/** The competition's public Wise Old Man page, or null without a valid id. */
+	static String womCompetitionUrl(int womId)
+	{
+		return womId > 0 ? "https://wiseoldman.net/competitions/" + womId : null;
 	}
 
 	private JPanel standingRow(RemindersResponse.Standing standing)

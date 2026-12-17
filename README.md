@@ -13,7 +13,8 @@ A **Clan Web Companion** panel in RuneLite's sidebar shows:
 - **Upcoming events** for the next week, with one-click **check-in** (including events that
   need a code word) and an undo if you checked in by mistake.
 - **Announcements** from the clan, and a tray notification when a new one is posted.
-- **Skill/Boss of the Week** standings, with your own placement.
+- **Skill/Boss of the Week** standings, with your own placement and a link to the full
+  standings on Wise Old Man.
 - Any **prizes you're still owed**.
 - **Staff tools**, only for ranks the site allows: the unpaid-payouts list (mark a prize
   paid, with an optional screenshot as proof), the admin backlog, and a step-by-step guide
