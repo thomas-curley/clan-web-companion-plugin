@@ -695,6 +695,21 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 	}
 
 	@Override
+	public void onAdminEventsRequested()
+	{
+		apiClient.fetchAdminEvents(r ->
+		{
+			if (r.status == 401)
+			{
+				handleUnauthorized();
+			}
+			List<AdminEvent> events = r.ok() && r.body.events != null ? r.body.events : null;
+			String error = r.ok() ? null : r.errorMessage();
+			SwingUtilities.invokeLater(() -> panel.setAdminEvents(events, error));
+		});
+	}
+
+	@Override
 	public void onIngameEventsRequested()
 	{
 		apiClient.fetchIngameEvents(r ->

@@ -14,6 +14,8 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
 import java.awt.Rectangle;
+import java.awt.Toolkit;
+import java.awt.datatransfer.StringSelection;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -42,6 +44,7 @@ import javax.swing.JTextField;
 import javax.swing.Scrollable;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.util.LinkBrowser;
@@ -127,6 +130,8 @@ public class ClanCompanionPanel extends PluginPanel
 		void onAdminPayoutsRequested();
 		void onMarkPaidRequested(String payoutId, String recipientRsn, String prize);
 		void onIngameEventsRequested();
+		/** Current and upcoming events with their check-in codes (manage_events). */
+		void onAdminEventsRequested();
 		void onStartGuideRequested(IngameEvent event);
 		void onGuideNextRequested();
 		void onGuideBackRequested();
@@ -229,6 +234,10 @@ public class ClanCompanionPanel extends PluginPanel
 	private boolean adminPayoutsLoading;
 	private List<AdminPayout> adminPayouts;
 	private boolean ingameEventsLoading;
+	private boolean adminEventsLoading;
+	private List<AdminEvent> adminEvents;
+	private String adminEventsError;
+	private String expandedAdminEventId;
 	private List<IngameEvent> ingameEvents;
 	private GuideStep guideStep;
 	private IngameEvent guidedEvent;
@@ -276,6 +285,7 @@ public class ClanCompanionPanel extends PluginPanel
 		memberPages.add(new EventsPage());
 		memberPages.add(new StandingsPage());
 		adminPages.add(new BacklogPage());
+		adminPages.add(new AdminEventsPage());
 		ingamePage = new IngamePage();
 		adminPages.add(ingamePage);
 		settingsPage = new SettingsPage();
@@ -327,6 +337,9 @@ public class ClanCompanionPanel extends PluginPanel
 		lastReminders = null;
 		linkStatus = null;
 		linkCode = null;
+		adminEvents = null;
+		adminEventsError = null;
+		expandedAdminEventId = null;
 		render();
 	}
 
@@ -372,6 +385,15 @@ public class ClanCompanionPanel extends PluginPanel
 			return;
 		}
 		adminPayouts.removeIf(p -> p.id.equals(payoutId));
+		render();
+	}
+
+	/** Called back once the staff events list has been fetched: the list, or null and an error. */
+	void setAdminEvents(List<AdminEvent> events, String error)
+	{
+		adminEventsLoading = false;
+		adminEvents = events;
+		adminEventsError = error;
 		render();
 	}
 
@@ -687,6 +709,11 @@ public class ClanCompanionPanel extends PluginPanel
 				ingameEventsLoading = true;
 				adminListener.onIngameEventsRequested();
 			}
+			if (adminEvents != null || adminEventsError != null)
+			{
+				adminEventsLoading = true;
+				adminListener.onAdminEventsRequested();
+			}
 			render();
 		});
 		return button;
@@ -988,6 +1015,150 @@ public class ClanCompanionPanel extends PluginPanel
 				column.add(wrappedMuted("Payouts and In-game open here; Reviews and Testimonials open the site's admin pages.", PAGE_WIDTH));
 			}
 		}
+	}
+
+	/** Staff view of each event's check-in code, with one-click copies for announcing it. */
+	private class AdminEventsPage extends Page
+	{
+		AdminEventsPage()
+		{
+			super("Events");
+		}
+
+		@Override
+		boolean visible()
+		{
+			RemindersResponse.Tabs t = tabs();
+			return t != null ? t.ingame : (lastReminders != null && lastReminders.admin != null);
+		}
+
+		@Override
+		void onShown()
+		{
+			if (adminEvents == null && adminEventsError == null && !adminEventsLoading)
+			{
+				adminEventsLoading = true;
+				adminListener.onAdminEventsRequested();
+			}
+		}
+
+		@Override
+		void build(JPanel column)
+		{
+			column.add(sectionLabel("Check-in codes", adminEvents == null ? -1 : adminEvents.size()));
+			column.add(verticalGap(6));
+			if (adminEvents == null)
+			{
+				if (adminEventsError != null)
+				{
+					column.add(wrappedMuted("Couldn't load events: " + adminEventsError, PAGE_WIDTH));
+					column.add(verticalGap(6));
+					JLabel retry = linkLabel("Try again", () -> {
+						adminEventsError = null;
+						render();
+					});
+					column.add(retry);
+				}
+				else
+				{
+					column.add(wrappedMuted("Loading...", PAGE_WIDTH));
+				}
+				return;
+			}
+			if (adminEvents.isEmpty())
+			{
+				column.add(wrappedMuted("No events on the calendar right now.", PAGE_WIDTH));
+				return;
+			}
+			column.add(wrappedMuted("Click an event to see its check-in code.", PAGE_WIDTH));
+			column.add(verticalGap(6));
+			for (AdminEvent event : adminEvents)
+			{
+				column.add(adminEventCard(event));
+				column.add(verticalGap(6));
+			}
+		}
+	}
+
+	private JPanel adminEventCard(AdminEvent event)
+	{
+		boolean expanded = event.id != null && event.id.equals(expandedAdminEventId);
+		RoundedPanel card = baseCard();
+		card.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		card.addMouseListener(new MouseAdapter()
+		{
+			@Override
+			public void mouseClicked(MouseEvent e)
+			{
+				expandedAdminEventId = expanded ? null : event.id;
+				render();
+			}
+		});
+		card.add(wrappedBold(event.title, cardTitle, CARD_TEXT_WIDTH));
+		String when = formatEventTime(event.startTime);
+		card.add(wrappedMuted(event.location != null ? when + "  ·  " + event.location : when, CARD_TEXT_WIDTH));
+		if (!expanded)
+		{
+			card.add(verticalGap(2));
+			card.add(smallLabel(event.checkInCode != null ? "Code set  ›" : "No code  ›", accent));
+			return card;
+		}
+
+		card.add(verticalGap(8));
+		if (event.checkInCode != null)
+		{
+			card.add(codeLabel(event.checkInCode));
+			card.add(verticalGap(6));
+			JButton copyCode = fullWidthButton("Copy code");
+			copyCode.addActionListener(e -> copyToClipboard(event.checkInCode, copyCode));
+			card.add(copyCode);
+		}
+		else
+		{
+			card.add(wrappedMuted("No code needed: anyone can check in. Set one on the website if you want to require it.", CARD_TEXT_WIDTH));
+		}
+
+		String link = checkInUrl(siteUrl(), event.checkInPath);
+		if (link != null)
+		{
+			card.add(verticalGap(4));
+			JButton copyLink = fullWidthButton("Copy check-in link");
+			copyLink.setToolTipText(link);
+			copyLink.addActionListener(e -> copyToClipboard(link, copyLink));
+			card.add(copyLink);
+		}
+		return card;
+	}
+
+	/** Puts text on the system clipboard and briefly confirms on the button that did it. */
+	private static void copyToClipboard(String text, JButton button)
+	{
+		Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(text), null);
+		String original = button.getText();
+		button.setText("Copied!");
+		Timer reset = new Timer(1500, e -> button.setText(original));
+		reset.setRepeats(false);
+		reset.start();
+	}
+
+	/**
+	 * The full check-in link: the configured site plus the path the site
+	 * sent. Only a plain path on that same site is accepted, so the link can
+	 * never point anywhere else.
+	 */
+	static String checkInUrl(String site, String path)
+	{
+		if (site == null || site.isEmpty() || path == null || !path.startsWith("/") || path.startsWith("//") || path.contains("\\"))
+		{
+			return null;
+		}
+		HttpUrl base = HttpUrl.parse(site);
+		HttpUrl resolved = base != null ? base.resolve(path) : null;
+		if (resolved == null || !resolved.host().equals(base.host()))
+		{
+			return null;
+		}
+		return resolved.toString();
 	}
 
 	private class IngamePage extends Page

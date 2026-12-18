@@ -17,7 +17,8 @@ A **Clan Web Companion** panel in RuneLite's sidebar shows:
   standings on Wise Old Man.
 - Any **prizes you're still owed**.
 - **Staff tools**, only for ranks the site allows: the unpaid-payouts list (mark a prize
-  paid, with an optional screenshot as proof), the admin backlog, and a step-by-step guide
+  paid, with an optional screenshot as proof), the admin backlog, each event's check-in
+  code with buttons to copy the code or the check-in link, and a step-by-step guide
   that highlights each field while you create a clan event in the in-game Clan Events
   interface. The guide only highlights. It never clicks or types for you.
 

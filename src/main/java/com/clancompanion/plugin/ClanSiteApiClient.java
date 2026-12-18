@@ -457,6 +457,12 @@ public class ClanSiteApiClient
 		send(request, MarkPaidResponse.class, callback);
 	}
 
+	/** GET /api/plugin/admin/events (manage_events) -> {events: [...]}, with check-in codes. */
+	void fetchAdminEvents(Consumer<Result<AdminEventsResponse>> callback)
+	{
+		send(authed("api", "plugin", "admin", "events"), AdminEventsResponse.class, callback);
+	}
+
 	/** GET /api/plugin/admin/ingame-events (manage_events) -> {events: [...]}. */
 	void fetchIngameEvents(Consumer<Result<IngameEventsResponse>> callback)
 	{

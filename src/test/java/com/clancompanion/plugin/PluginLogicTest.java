@@ -111,4 +111,16 @@ public class PluginLogicTest
 		assertEquals("https://wiseoldman.net/competitions/1234", ClanCompanionPanel.womCompetitionUrl(1234));
 		assertNull(ClanCompanionPanel.womCompetitionUrl(0));
 	}
+
+	@Test
+	public void checkInLinkStaysOnTheClanSite()
+	{
+		assertEquals("https://www.gn0mehome.com/events/abc/signup",
+			ClanCompanionPanel.checkInUrl("https://www.gn0mehome.com", "/events/abc/signup"));
+		assertNull(ClanCompanionPanel.checkInUrl("https://www.gn0mehome.com", "//evil.example/x"));
+		assertNull(ClanCompanionPanel.checkInUrl("https://www.gn0mehome.com", "https://evil.example/x"));
+		assertNull(ClanCompanionPanel.checkInUrl("https://www.gn0mehome.com", "/\\evil.example"));
+		assertNull(ClanCompanionPanel.checkInUrl("https://www.gn0mehome.com", null));
+		assertNull(ClanCompanionPanel.checkInUrl("", "/events/abc/signup"));
+	}
 }

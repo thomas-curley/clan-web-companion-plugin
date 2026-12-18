@@ -341,6 +341,13 @@ public class ClanSiteApiClientTest
 		assertEquals("/api/plugin/admin/ingame-events", lastRequest().url().encodedPath());
 		assertEquals("11-Dec-2026", events.body.events.get(0).dateStr);
 
+		respond(200, "{\"events\":[{\"id\":\"e2\",\"title\":\"Mass\",\"startTime\":\"2026-12-20T20:00:00Z\","
+			+ "\"location\":null,\"checkInCode\":\"pineapple\",\"checkInPath\":\"/events/e2/signup\"}]}");
+		ClanSiteApiClient.Result<AdminEventsResponse> codes = await(api::fetchAdminEvents);
+		assertEquals("/api/plugin/admin/events", lastRequest().url().encodedPath());
+		assertEquals("pineapple", codes.body.events.get(0).checkInCode);
+		assertEquals("/events/e2/signup", codes.body.events.get(0).checkInPath);
+
 		respond(200, "{\"marked\":true}");
 		ClanSiteApiClient.Result<MarkIngameAddedResponse> marked = await(cb -> api.markIngameEventAdded("e1", cb));
 		assertEquals("/api/plugin/admin/ingame-events/e1/mark-added", lastRequest().url().encodedPath());
