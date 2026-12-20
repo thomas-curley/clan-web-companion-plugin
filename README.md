@@ -28,8 +28,8 @@ clan** in the settings:
 
 | Achievement | Shared by default |
 | --- | --- |
-| Boss kill-count milestones (every 50 kills) | Yes |
-| Pets | Yes |
+| Boss kill-count milestones (every 50 kills) | No |
+| Pets | No |
 | Level-ups | No |
 | Quest completions | No |
 | Clue scrolls | No |
@@ -76,9 +76,9 @@ logged-in account only**. It never reads or sends other players' chat, names, ge
 | Every 5 minutes (adjustable, 5–60) | Your link token | To fetch your events, announcements, standings and prizes |
 | When you level up, if **Level-ups** sharing is on (off by default) | Skill name and new level | Sharing it with the clan (for example, a post in the clan's Discord) |
 | When you finish a quest, if **Quest completions** sharing is on (off by default) | Quest name | Sharing it with the clan |
-| Every 50 kills of a boss, if **Boss KC milestones** sharing is on | Boss name and kill count | Sharing it with the clan |
+| Every 50 kills of a boss, if **Boss KC milestones** sharing is on (off by default) | Boss name and kill count | Sharing it with the clan |
 | When you finish a clue scroll, if **Clue scrolls** sharing is on (off by default) | Clue tier | Sharing it with the clan |
-| When you get a pet, if **Pets** sharing is on | Your pet's name (from your own follower) | Sharing it with the clan |
+| When you get a pet, if **Pets** sharing is on (off by default) | Your pet's name (from your own follower) | Sharing it with the clan |
 | Every 30 minutes while logged in | Account type, combat level, total level, total XP | Your profile on the site |
 | When you click Check In | The event and the code word you typed | Event attendance |
 | Staff only, when you click Mark Paid | Which payout, plus a screenshot of your game screen if "Staff: attach payout screenshot" is on | Proof of payment |

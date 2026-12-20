@@ -155,7 +155,7 @@ public interface ClanCompanionConfig extends Config
 	)
 	default boolean shareKcMilestones()
 	{
-		return true;
+		return false;
 	}
 
 	@ConfigItem(
@@ -179,7 +179,7 @@ public interface ClanCompanionConfig extends Config
 	)
 	default boolean sharePets()
 	{
-		return true;
+		return false;
 	}
 
 	@ConfigItem(
