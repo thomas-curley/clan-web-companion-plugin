@@ -22,9 +22,10 @@ A **Clan Web Companion** panel in RuneLite's sidebar shows:
   that highlights each field while you create a clan event in the in-game Clan Events
   interface. The guide only highlights. It never clicks or types for you.
 
-It also tells the site about your own level-ups, quest completions, boss kill-count
-milestones (every 50 kills), clue scroll completions and pets, so the clan can celebrate
-them (for example, with a post in the clan's Discord).
+It also tells the site about your own level-ups, boss kill-count milestones (every 50
+kills), clue scroll completions and pets, so the clan can celebrate them (for example,
+with a post in the clan's Discord). Quests are only shared if you turn on **Share quest
+completions** in the settings.
 
 You can turn off each kind of tray notification in the plugin's settings. Your
 achievements are still shared with the site either way.
@@ -66,7 +67,7 @@ logged-in account only**. It never reads or sends other players' chat, names, ge
 | --- | --- | --- |
 | Every 5 minutes (adjustable, 5–60) | Your link token | To fetch your events, announcements, standings and prizes |
 | When you level up | Skill name and new level | Sharing it with the clan (for example, a post in the clan's Discord) |
-| When you finish a quest | Quest name | Sharing it with the clan |
+| When you finish a quest, only if **Share quest completions** is on (off by default) | Quest name | Sharing it with the clan |
 | Every 50 kills of a boss | Boss name and kill count | Sharing it with the clan |
 | When you finish a clue scroll | Clue tier | Sharing it with the clan |
 | When you get a pet | Your pet's name (from your own follower) | Sharing it with the clan |

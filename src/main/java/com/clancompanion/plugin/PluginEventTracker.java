@@ -78,7 +78,26 @@ class PluginEventTracker
 		return realLevel > baseline ? realLevel : -1;
 	}
 
-	/** Seeds the "already finished" quest set without reporting anything -- call once per login. */
+	/**
+	 * More quests than this "finishing" at once is the game sending the quest
+	 * log, not real completions (one action can finish at most a quest or
+	 * two, e.g. a Recipe for Disaster subquest and its parent).
+	 */
+	static final int MAX_QUESTS_FINISHED_AT_ONCE = 2;
+
+	/** Forgets the quest baseline; nothing is reported until it's seeded again. */
+	void resetQuestBaseline()
+	{
+		knownFinishedQuests.clear();
+		questBaselineSeeded = false;
+	}
+
+	/**
+	 * Seeds the "already finished" quest set without reporting anything.
+	 * Call a couple of ticks after login, once the game has sent the quest
+	 * log: right at LOGGED_IN it hasn't arrived yet, so every finished quest
+	 * would look new.
+	 */
 	void seedQuestBaseline(Client client)
 	{
 		knownFinishedQuests.clear();
@@ -107,7 +126,13 @@ class PluginEventTracker
 				newlyFinished.add(quest.getName());
 			}
 		}
-		return newlyFinished;
+		return isQuestLogResync(newlyFinished.size()) ? new ArrayList<>() : newlyFinished;
+	}
+
+	/** True when this many quests at once must be a quest-log sync, not completions. */
+	static boolean isQuestLogResync(int newlyFinishedCount)
+	{
+		return newlyFinishedCount > MAX_QUESTS_FINISHED_AT_ONCE;
 	}
 
 	KcMatch matchKc(String message)

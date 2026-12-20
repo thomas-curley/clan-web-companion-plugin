@@ -123,4 +123,13 @@ public class PluginLogicTest
 		assertNull(ClanCompanionPanel.checkInUrl("https://www.gn0mehome.com", null));
 		assertNull(ClanCompanionPanel.checkInUrl("", "/events/abc/signup"));
 	}
+
+	@Test
+	public void aBurstOfFinishedQuestsIsTheQuestLogNotCompletions()
+	{
+		assertFalse(PluginEventTracker.isQuestLogResync(1));
+		assertFalse(PluginEventTracker.isQuestLogResync(2));
+		assertTrue(PluginEventTracker.isQuestLogResync(3));
+		assertTrue(PluginEventTracker.isQuestLogResync(17));
+	}
 }

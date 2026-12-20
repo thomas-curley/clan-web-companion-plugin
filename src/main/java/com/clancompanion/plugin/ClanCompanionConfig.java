@@ -113,6 +113,16 @@ public interface ClanCompanionConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "shareQuests",
+		name = "Share quest completions",
+		description = "Tell your clan website when you finish a quest (it may post it in the clan's Discord)"
+	)
+	default boolean shareQuests()
+	{
+		return false;
+	}
+
+	@ConfigItem(
 		keyName = "notifyQuests",
 		name = "Notify: Quest completions",
 		description = "Show a tray toast on quest completions"

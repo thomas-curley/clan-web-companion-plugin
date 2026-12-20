@@ -141,6 +141,9 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 	// Ticks left before reading the new pet's name from the local player's
 	// follower; -1 when no pet message is pending. Client thread only.
 	private int petFollowerTicks = -1;
+	/** Ticks left before the quest baseline is seeded after a login or load; -1 when idle. */
+	private int questBaselineTicks = -1;
+	private static final int QUEST_BASELINE_WAIT_TICKS = 2;
 
 	// Keyed by event id / a "competition|prize" string so the same item
 	// doesn't re-notify on every poll -- only genuinely new ones do.
@@ -261,7 +264,8 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 		if (event.getGameState() == GameState.LOGGED_IN)
 		{
 			tracker.onLogin();
-			tracker.seedQuestBaseline(client);
+			tracker.resetQuestBaseline();
+			questBaselineTicks = QUEST_BASELINE_WAIT_TICKS;
 		}
 	}
 
@@ -285,6 +289,10 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 		if (petFollowerTicks >= 0 && petFollowerTicks-- == 0)
 		{
 			reportPet();
+		}
+		if (questBaselineTicks >= 0 && questBaselineTicks-- == 0)
+		{
+			tracker.seedQuestBaseline(client);
 		}
 
 		if (activeGuide == null)
@@ -438,7 +446,10 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 		{
 			Map<String, Object> detail = new HashMap<>();
 			detail.put("questName", questName);
-			reportEvent("quest_completion", detail, null);
+			if (config.shareQuests())
+			{
+				reportEvent("quest_completion", detail, null);
+			}
 
 			if (config.notifyQuests())
 			{
