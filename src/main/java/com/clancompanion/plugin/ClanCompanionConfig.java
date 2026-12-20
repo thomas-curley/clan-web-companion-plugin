@@ -3,6 +3,7 @@ package com.clancompanion.plugin;
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
+import net.runelite.client.config.ConfigSection;
 import net.runelite.client.config.Range;
 
 /**
@@ -59,10 +60,19 @@ public interface ClanCompanionConfig extends Config
 		return 5;
 	}
 
+	@ConfigSection(
+		name = "Clan notifications",
+		description = "Tray notifications about your clan",
+		position = 10
+	)
+	String notificationsSection = "notifications";
+
 	@ConfigItem(
 		keyName = "notifyEvents",
-		name = "Notify about events",
-		description = "Show a tray notification for new upcoming events"
+		name = "New events",
+		description = "Notify when the clan adds an upcoming event",
+		section = notificationsSection,
+		position = 11
 	)
 	default boolean notifyEvents()
 	{
@@ -70,9 +80,23 @@ public interface ClanCompanionConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "notifyAnnouncements",
+		name = "Announcements",
+		description = "Notify when the clan posts a new announcement",
+		section = notificationsSection,
+		position = 12
+	)
+	default boolean notifyAnnouncements()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 		keyName = "notifyPrizes",
-		name = "Notify about my pending prizes",
-		description = "Show a tray notification when you have a new unpaid prize"
+		name = "My unpaid prizes",
+		description = "Notify about prizes the clan still owes you",
+		section = notificationsSection,
+		position = 13
 	)
 	default boolean notifyPrizes()
 	{
@@ -81,41 +105,41 @@ public interface ClanCompanionConfig extends Config
 
 	@ConfigItem(
 		keyName = "notifyAdmin",
-		name = "Notify about admin backlog",
-		description = "Show a tray notification for pending payouts/reviews (staff only -- no-op if you're not staff)"
+		name = "Staff: admin backlog",
+		description = "Notify staff when unpaid payouts or items to review change",
+		section = notificationsSection,
+		position = 14
 	)
 	default boolean notifyAdmin()
 	{
-		return true;
+		return false;
 	}
 
-	@ConfigItem(
-		keyName = "notifyAnnouncements",
-		name = "Notify about announcements",
-		description = "Show a tray notification when the clan posts a new announcement"
+	@ConfigSection(
+		name = "Share with the clan",
+		description = "Which of your own achievements are sent to your clan website. The site may post them in the clan's Discord.",
+		position = 20
 	)
-	default boolean notifyAnnouncements()
-	{
-		return true;
-	}
-
-	// These toggles only suppress the local tray toast for that event type --
-	// the report is still sent to the site either way.
+	String sharingSection = "sharing";
 
 	@ConfigItem(
-		keyName = "notifyLevelUps",
-		name = "Notify: Level-ups",
-		description = "Show a tray toast on skill level-ups"
+		keyName = "shareLevelUps",
+		name = "Level-ups",
+		description = "Send your level-ups to your clan website",
+		section = sharingSection,
+		position = 21
 	)
-	default boolean notifyLevelUps()
+	default boolean shareLevelUps()
 	{
-		return true;
+		return false;
 	}
 
 	@ConfigItem(
 		keyName = "shareQuests",
-		name = "Share quest completions",
-		description = "Tell your clan website when you finish a quest (it may post it in the clan's Discord)"
+		name = "Quest completions",
+		description = "Send your quest completions to your clan website",
+		section = sharingSection,
+		position = 22
 	)
 	default boolean shareQuests()
 	{
@@ -123,47 +147,44 @@ public interface ClanCompanionConfig extends Config
 	}
 
 	@ConfigItem(
-		keyName = "notifyQuests",
-		name = "Notify: Quest completions",
-		description = "Show a tray toast on quest completions"
+		keyName = "shareKcMilestones",
+		name = "Boss KC milestones",
+		description = "Send every 50th kill of a boss to your clan website",
+		section = sharingSection,
+		position = 23
 	)
-	default boolean notifyQuests()
+	default boolean shareKcMilestones()
 	{
 		return true;
 	}
 
 	@ConfigItem(
-		keyName = "notifyKcMilestones",
-		name = "Notify: Boss KC milestones",
-		description = "Show a tray toast on boss kill-count milestones"
+		keyName = "shareClueScrolls",
+		name = "Clue scrolls",
+		description = "Send your clue scroll completions to your clan website",
+		section = sharingSection,
+		position = 24
 	)
-	default boolean notifyKcMilestones()
+	default boolean shareClueScrolls()
 	{
-		return true;
+		return false;
 	}
 
 	@ConfigItem(
-		keyName = "notifyClueScrolls",
-		name = "Notify: Clue scrolls",
-		description = "Show a tray toast on clue scroll completions"
+		keyName = "sharePets",
+		name = "Pets",
+		description = "Send your pet drops to your clan website",
+		section = sharingSection,
+		position = 25
 	)
-	default boolean notifyClueScrolls()
-	{
-		return true;
-	}
-
-	@ConfigItem(
-		keyName = "notifyPetDrops",
-		name = "Notify: Pet drops",
-		description = "Show a tray toast on pet drops"
-	)
-	default boolean notifyPetDrops()
+	default boolean sharePets()
 	{
 		return true;
 	}
 
 	@ConfigItem(
 		keyName = "attachPayoutScreenshot",
+		position = 30,
 		name = "Staff: attach payout screenshot",
 		description = "When you mark a payout paid from the panel, capture the game screen and upload it to your clan website as proof of payment"
 	)

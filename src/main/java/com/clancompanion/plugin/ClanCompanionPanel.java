@@ -1950,7 +1950,10 @@ public class ClanCompanionPanel extends PluginPanel
 
 	private static JLabel wrappedHtmlLabel(String innerHtml, Color color, Font font, int width)
 	{
-		JLabel label = new JLabel("<html><div style='width:" + width + "px;'>" + innerHtml + "</div></html>");
+		// Swing's HTML renderer scales CSS "px" by 1.3, so a px width wraps
+		// lines wider than the column and the ends get clipped. "pt" is
+		// taken 1:1 as pixels.
+		JLabel label = new JLabel("<html><div style='width:" + width + "pt;'>" + innerHtml + "</div></html>");
 		label.setForeground(color);
 		label.setFont(font);
 		label.setAlignmentX(Component.LEFT_ALIGNMENT);

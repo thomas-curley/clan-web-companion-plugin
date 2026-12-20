@@ -153,6 +153,7 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 	// Announcements already live when the plugin starts aren't "new" to the
 	// member -- only ones that appear on a later poll get a toast.
 	private boolean announcementsSeeded;
+	private boolean eventsSeeded;
 	private String lastAdminSignature;
 
 	/** Prefix for every tray notification: the clan's name as the site serves it. */
@@ -214,6 +215,7 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 		notifiedPrizeKeys.clear();
 		notifiedAnnouncementIds.clear();
 		announcementsSeeded = false;
+		eventsSeeded = false;
 		lastAdminSignature = null;
 	}
 
@@ -426,11 +428,9 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 		Map<String, Object> detail = new HashMap<>();
 		detail.put("skill", event.getSkill().getName());
 		detail.put("level", newLevel);
-		reportEvent("level_up", detail, null);
-
-		if (config.notifyLevelUps())
+		if (config.shareLevelUps())
 		{
-			notifier.notify(brand() + ": " + event.getSkill().getName() + " level " + newLevel + "!");
+			reportEvent("level_up", detail, null);
 		}
 	}
 
@@ -449,11 +449,6 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 			if (config.shareQuests())
 			{
 				reportEvent("quest_completion", detail, null);
-			}
-
-			if (config.notifyQuests())
-			{
-				notifier.notify(brand() + ": quest completed -- " + questName);
 			}
 		}
 	}
@@ -479,11 +474,9 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 			Map<String, Object> detail = new HashMap<>();
 			detail.put("boss", kc.boss);
 			detail.put("kc", kc.kc);
-			reportEvent("boss_kc_milestone", detail, null);
-
-			if (config.notifyKcMilestones())
+			if (config.shareKcMilestones())
 			{
-				notifier.notify(brand() + ": " + kc.kc + " " + kc.boss + " kills!");
+				reportEvent("boss_kc_milestone", detail, null);
 			}
 			return;
 		}
@@ -493,16 +486,14 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 		{
 			Map<String, Object> detail = new HashMap<>();
 			detail.put("tier", clueTier);
-			reportEvent("clue_scroll", detail, UUID.randomUUID().toString());
-
-			if (config.notifyClueScrolls())
+			if (config.shareClueScrolls())
 			{
-				notifier.notify(brand() + ": " + clueTier + " clue completed!");
+				reportEvent("clue_scroll", detail, UUID.randomUUID().toString());
 			}
 			return;
 		}
 
-		if (tracker.isPetMessage(message))
+		if (tracker.isPetMessage(message) && config.sharePets())
 		{
 			// Wait for the pet to appear as this player's follower rather
 			// than guessing from nearby NPCs, which could belong to anyone.
@@ -519,11 +510,6 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 		Map<String, Object> detail = new HashMap<>();
 		detail.put("petName", petName);
 		reportEvent("pet_drop", detail, UUID.randomUUID().toString());
-
-		if (config.notifyPetDrops())
-		{
-			notifier.notify(brand() + ": new pet -- " + petName + "!");
-		}
 	}
 
 	private void reportEvent(String eventType, Map<String, Object> detail, @Nullable String clientEventId)
@@ -1046,16 +1032,19 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 			guideOverlay.setTheme(Theme.fromKey(reminders.branding.theme));
 		}
 
+		// Events and announcements already listed on the first digest are
+		// remembered quietly: only ones added later are new to the member.
 		List<RemindersResponse.EventReminder> events = reminders.events;
-		if (events != null && config.notifyEvents())
+		if (events != null)
 		{
 			for (RemindersResponse.EventReminder event : events)
 			{
-				if (event.id != null && notifiedEventIds.add(event.id))
+				if (event.id != null && notifiedEventIds.add(event.id) && eventsSeeded && config.notifyEvents())
 				{
-					notifier.notify(brand() + ": upcoming event \"" + event.title + "\"");
+					notifier.notify(brand() + ": new event -- " + event.title);
 				}
 			}
+			eventsSeeded = true;
 		}
 
 		List<RemindersResponse.Announcement> announcements = reminders.announcements;
@@ -1092,7 +1081,7 @@ public class ClanCompanionPlugin extends Plugin implements ClanCompanionPanel.Ch
 			if (hasBacklog && !Objects.equals(signature, lastAdminSignature))
 			{
 				notifier.notify(String.format(
-					"%s admin backlog: %d unpaid payouts, %d gnomie reviews, %d testimonials",
+					"%s admin backlog: %d unpaid payouts, %d reviews, %d testimonials",
 					brand(), admin.unpaidPayoutsCount, admin.pendingGnomieReviews, admin.pendingTestimonials
 				));
 			}

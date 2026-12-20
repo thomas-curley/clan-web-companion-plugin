@@ -22,13 +22,21 @@ A **Clan Web Companion** panel in RuneLite's sidebar shows:
   that highlights each field while you create a clan event in the in-game Clan Events
   interface. The guide only highlights. It never clicks or types for you.
 
-It also tells the site about your own level-ups, boss kill-count milestones (every 50
-kills), clue scroll completions and pets, so the clan can celebrate them (for example,
-with a post in the clan's Discord). Quests are only shared if you turn on **Share quest
-completions** in the settings.
+It can also share your own achievements with the site, so the clan can celebrate them
+(for example, with a post in the clan's Discord). You choose which under **Share with the
+clan** in the settings:
 
-You can turn off each kind of tray notification in the plugin's settings. Your
-achievements are still shared with the site either way.
+| Achievement | Shared by default |
+| --- | --- |
+| Boss kill-count milestones (every 50 kills) | Yes |
+| Pets | Yes |
+| Level-ups | No |
+| Quest completions | No |
+| Clue scrolls | No |
+
+Tray notifications are only about your clan: new events, announcements and prizes you're
+owed, plus an optional admin-backlog notification for staff (off by default). You can
+turn each one off under **Clan notifications**.
 
 ## Setting it up
 
@@ -66,11 +74,11 @@ logged-in account only**. It never reads or sends other players' chat, names, ge
 | When | What is sent | Why |
 | --- | --- | --- |
 | Every 5 minutes (adjustable, 5–60) | Your link token | To fetch your events, announcements, standings and prizes |
-| When you level up | Skill name and new level | Sharing it with the clan (for example, a post in the clan's Discord) |
-| When you finish a quest, only if **Share quest completions** is on (off by default) | Quest name | Sharing it with the clan |
-| Every 50 kills of a boss | Boss name and kill count | Sharing it with the clan |
-| When you finish a clue scroll | Clue tier | Sharing it with the clan |
-| When you get a pet | Your pet's name (from your own follower) | Sharing it with the clan |
+| When you level up, if **Level-ups** sharing is on (off by default) | Skill name and new level | Sharing it with the clan (for example, a post in the clan's Discord) |
+| When you finish a quest, if **Quest completions** sharing is on (off by default) | Quest name | Sharing it with the clan |
+| Every 50 kills of a boss, if **Boss KC milestones** sharing is on | Boss name and kill count | Sharing it with the clan |
+| When you finish a clue scroll, if **Clue scrolls** sharing is on (off by default) | Clue tier | Sharing it with the clan |
+| When you get a pet, if **Pets** sharing is on | Your pet's name (from your own follower) | Sharing it with the clan |
 | Every 30 minutes while logged in | Account type, combat level, total level, total XP | Your profile on the site |
 | When you click Check In | The event and the code word you typed | Event attendance |
 | Staff only, when you click Mark Paid | Which payout, plus a screenshot of your game screen if "Staff: attach payout screenshot" is on | Proof of payment |
